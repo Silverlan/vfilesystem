@@ -31,10 +31,18 @@ module;
 #include <string.h>
 #include <strings.h>
 
+#else
+
+#include <direct.h>
+#include <stdio.h>
+
+#endif
+
 module pragma.filesystem;
 
 import :case_open;
 
+#if !defined(_WIN32)
 // r must have strlen(path) + 3 bytes
 int casepath(char const *path, char *r)
 {
@@ -103,13 +111,6 @@ int casepath(char const *path, char *r)
 	return 1;
 }
 #else
-#include <direct.h>
-#include <stdio.h>
-
-module pragma.filesystem;
-
-import :case_open;
-#endif
 
 FILE *fcaseopen(char const *path, char const *mode)
 {
@@ -165,3 +166,4 @@ void casechdir(char const *path)
 	chdir(path);
 #endif
 }
+#endif
