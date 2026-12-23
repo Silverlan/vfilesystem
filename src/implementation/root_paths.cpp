@@ -17,7 +17,7 @@ struct RootPathInfo {
 static std::vector<RootPathInfo> g_absoluteRootPaths {};
 static std::vector<pragma::util::Path> g_orderedAbsoluteRootPaths {};
 
-std::string pragma::filesystem::resolve_home_directory(const std::string_view &sv, bool filePath)
+std::string pragma::filesystem::resolve_home_directory(std::string_view sv, bool filePath)
 {
 #ifdef __linux__
 	if(sv.empty() || sv.front() != '~')
@@ -54,7 +54,7 @@ std::string pragma::filesystem::get_program_write_path()
 		return g_absoluteRootPaths.front().path.GetString();
 	return get_program_path();
 }
-void pragma::filesystem::set_absolute_root_path(const std::string_view &path, int32_t mountPriority)
+void pragma::filesystem::set_absolute_root_path(std::string_view path, int32_t mountPriority)
 {
 	auto dirPath = util::DirPath(resolve_home_directory(path, false));
 	try {
@@ -69,7 +69,7 @@ void pragma::filesystem::set_absolute_root_path(const std::string_view &path, in
 	update_ordered_absolute_root_paths();
 	return FileManager::SetAbsoluteRootPath(dirPath.GetString());
 }
-void pragma::filesystem::add_secondary_absolute_read_only_root_path(const std::string &identifier, const std::string_view &path, int32_t mountPriority)
+void pragma::filesystem::add_secondary_absolute_read_only_root_path(const std::string &identifier, std::string_view path, int32_t mountPriority)
 {
 	auto dirPath = util::DirPath(resolve_home_directory(path, false));
 	try {

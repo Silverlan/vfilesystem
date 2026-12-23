@@ -939,7 +939,7 @@ void pragma::filesystem::FileManager::WriteString(FILE *f, std::string str, bool
 	fwrite(n, 1, 1, f);
 }
 
-std::optional<std::filesystem::file_time_type> pragma::filesystem::FileManager::GetLastWriteTime(const std::string_view &path, SearchFlags includeFlags, SearchFlags excludeFlags)
+std::optional<std::filesystem::file_time_type> pragma::filesystem::FileManager::GetLastWriteTime(std::string_view path, SearchFlags includeFlags, SearchFlags excludeFlags)
 {
 	std::string rpath;
 	if(!FindLocalPath(std::string {path}, rpath, includeFlags, excludeFlags))
@@ -1334,7 +1334,7 @@ int pragma::filesystem::VFilePtrInternalReal::Eof() { return feof(m_file); }
 
 int pragma::filesystem::VFilePtrInternalReal::ReadChar() { return fgetc(m_file); }
 
-int pragma::filesystem::VFilePtrInternalReal::WriteString(const std::string_view &sv, bool withBinaryZeroByte)
+int pragma::filesystem::VFilePtrInternalReal::WriteString(std::string_view sv, bool withBinaryZeroByte)
 {
 	auto len = sv.length();
 	if(len == 0)

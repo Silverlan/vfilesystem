@@ -140,88 +140,88 @@ export namespace pragma::filesystem {
 	namespace detail {
 		DLLFSYSTEM std::string to_string_mode(FileMode mode);
 	};
-	DLLFSYSTEM VFilePtr open_file(const std::string_view &path, FileMode mode, std::string *optOutErr = nullptr, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM bool write_file(const std::string_view &path, const std::string_view &contents);
-	DLLFSYSTEM std::optional<std::string> read_file(const std::string_view &path);
+	DLLFSYSTEM VFilePtr open_file(std::string_view path, FileMode mode, std::string *optOutErr = nullptr, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM bool write_file(std::string_view path, std::string_view contents);
+	DLLFSYSTEM std::optional<std::string> read_file(std::string_view path);
 	DLLFSYSTEM void set_use_file_index_cache(bool useCache);
 	DLLFSYSTEM RootPathFileCacheManager *get_root_path_file_cache_manager();
-	DLLFSYSTEM void update_file_index_cache(const std::string_view &path, bool absolutePath = false);
+	DLLFSYSTEM void update_file_index_cache(std::string_view path, bool absolutePath = false);
 	// Force path into cache, even if file doesn't exist
-	DLLFSYSTEM void add_to_file_index_cache(const std::string_view &path, bool absolutePath = false, bool file = true);
+	DLLFSYSTEM void add_to_file_index_cache(std::string_view path, bool absolutePath = false, bool file = true);
 	DLLFSYSTEM bool is_file_index_cache_enabled();
 	DLLFSYSTEM void reset_file_index_cache();
 
-	DLLFSYSTEM bool clone_to_program_write_path(const std::string_view &path, bool overwriteIfExists = false);
-	DLLFSYSTEM bool make_executable(const std::string_view &path);
-	DLLFSYSTEM bool is_executable(const std::string_view &path);
+	DLLFSYSTEM bool clone_to_program_write_path(std::string_view path, bool overwriteIfExists = false);
+	DLLFSYSTEM bool make_executable(std::string_view path);
+	DLLFSYSTEM bool is_executable(std::string_view path);
 
 	template<class T>
-	T open_file(const std::string_view &path, FileMode mode, std::string *optOutErr = nullptr, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	T open_file(std::string_view path, FileMode mode, std::string *optOutErr = nullptr, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
 
-	DLLFSYSTEM std::string resolve_home_directory(const std::string_view &sv, bool filePath);
+	DLLFSYSTEM std::string resolve_home_directory(std::string_view sv, bool filePath);
 	DLLFSYSTEM std::string get_program_path();
 	DLLFSYSTEM std::string get_program_write_path();
-	DLLFSYSTEM void add_custom_mount_directory(const std::string_view &cpath, SearchFlags searchMode = SearchFlags::Local);
-	DLLFSYSTEM void add_custom_mount_directory(const std::string_view &cpath, bool bAbsolutePath, SearchFlags searchMode = SearchFlags::Local);
-	DLLFSYSTEM void remove_custom_mount_directory(const std::string_view &path);
+	DLLFSYSTEM void add_custom_mount_directory(std::string_view cpath, SearchFlags searchMode = SearchFlags::Local);
+	DLLFSYSTEM void add_custom_mount_directory(std::string_view cpath, bool bAbsolutePath, SearchFlags searchMode = SearchFlags::Local);
+	DLLFSYSTEM void remove_custom_mount_directory(std::string_view path);
 	DLLFSYSTEM void clear_custom_mount_directories();
-	DLLFSYSTEM VFilePtrReal open_system_file(const std::string_view &cpath, FileMode mode, std::string *optOutErr = nullptr);
-	DLLFSYSTEM bool create_path(const std::string_view &path);
-	DLLFSYSTEM bool create_directory(const std::string_view &dir);
-	DLLFSYSTEM std::pair<VDirectory *, VFile *> add_virtual_file(const std::string_view &path, const std::shared_ptr<std::vector<uint8_t>> &data);
+	DLLFSYSTEM VFilePtrReal open_system_file(std::string_view cpath, FileMode mode, std::string *optOutErr = nullptr);
+	DLLFSYSTEM bool create_path(std::string_view path);
+	DLLFSYSTEM bool create_directory(std::string_view dir);
+	DLLFSYSTEM std::pair<VDirectory *, VFile *> add_virtual_file(std::string_view path, const std::shared_ptr<std::vector<uint8_t>> &data);
 	DLLFSYSTEM VDirectory *get_root_directory();
-	DLLFSYSTEM Package *load_package(const std::string_view &package, SearchFlags searchMode = SearchFlags::Local);
+	DLLFSYSTEM Package *load_package(std::string_view package, SearchFlags searchMode = SearchFlags::Local);
 	DLLFSYSTEM void clear_packages(SearchFlags searchMode);
-	DLLFSYSTEM void register_packet_manager(const std::string_view &name, std::unique_ptr<PackageManager> pm);
+	DLLFSYSTEM void register_packet_manager(std::string_view name, std::unique_ptr<PackageManager> pm);
 
-	DLLFSYSTEM bool remove_file(const std::string_view &file);
-	DLLFSYSTEM bool remove_directory(const std::string_view &dir);
-	DLLFSYSTEM bool rename_file(const std::string_view &file, const std::string_view &fNewName);
+	DLLFSYSTEM bool remove_file(std::string_view file);
+	DLLFSYSTEM bool remove_directory(std::string_view dir);
+	DLLFSYSTEM bool rename_file(std::string_view file, std::string_view fNewName);
 	DLLFSYSTEM void close();
-	DLLFSYSTEM std::string get_path(const std::string_view &path);
-	DLLFSYSTEM std::string get_file(const std::string_view &path);
-	DLLFSYSTEM std::string get_canonicalized_path(const std::string_view &path);
-	DLLFSYSTEM std::string get_sub_path(const std::string_view &path);
-	DLLFSYSTEM std::optional<std::filesystem::file_time_type> get_last_write_time(const std::string_view &path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM std::uint64_t get_file_size(const std::string_view &name, SearchFlags fsearchmode = SearchFlags::All);
-	DLLFSYSTEM bool exists(const std::string_view &name, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM bool is_file(const std::string_view &name, SearchFlags fsearchmode = SearchFlags::All);
-	DLLFSYSTEM bool is_dir(const std::string_view &name, SearchFlags fsearchmode = SearchFlags::All);
-	DLLFSYSTEM bool exists_system(const std::string_view &name);
-	DLLFSYSTEM bool is_system_file(const std::string_view &name);
-	DLLFSYSTEM bool is_system_dir(const std::string_view &name);
-	DLLFSYSTEM std::uint64_t get_file_attributes(const std::string_view &name);
-	DLLFSYSTEM FVFile get_file_flags(const std::string_view &name, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM std::string get_normalized_path(const std::string_view &path);
-	DLLFSYSTEM void find_files(const std::string_view &cfind, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, bool bKeepPath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM void find_files(const std::string_view &cfind, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM void find_system_files(const std::string_view &path, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, bool bKeepPath = false);
-	DLLFSYSTEM bool copy_file(const std::string_view &cfile, const std::string_view &cfNewPath);
-	DLLFSYSTEM bool copy_system_file(const std::string_view &cfile, const std::string_view &cfNewPath);
-	DLLFSYSTEM bool move_file(const std::string_view &cfile, const std::string_view &cfNewPath);
-	DLLFSYSTEM void set_absolute_root_path(const std::string_view &path, int32_t mountPriority = -1);
-	DLLFSYSTEM void add_secondary_absolute_read_only_root_path(const std::string &identifier, const std::string_view &path, int32_t mountPriority = -1);
+	DLLFSYSTEM std::string get_path(std::string_view path);
+	DLLFSYSTEM std::string get_file(std::string_view path);
+	DLLFSYSTEM std::string get_canonicalized_path(std::string_view path);
+	DLLFSYSTEM std::string get_sub_path(std::string_view path);
+	DLLFSYSTEM std::optional<std::filesystem::file_time_type> get_last_write_time(std::string_view path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM std::uint64_t get_file_size(std::string_view name, SearchFlags fsearchmode = SearchFlags::All);
+	DLLFSYSTEM bool exists(std::string_view name, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM bool is_file(std::string_view name, SearchFlags fsearchmode = SearchFlags::All);
+	DLLFSYSTEM bool is_dir(std::string_view name, SearchFlags fsearchmode = SearchFlags::All);
+	DLLFSYSTEM bool exists_system(std::string_view name);
+	DLLFSYSTEM bool is_system_file(std::string_view name);
+	DLLFSYSTEM bool is_system_dir(std::string_view name);
+	DLLFSYSTEM std::uint64_t get_file_attributes(std::string_view name);
+	DLLFSYSTEM FVFile get_file_flags(std::string_view name, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM std::string get_normalized_path(std::string_view path);
+	DLLFSYSTEM void find_files(std::string_view cfind, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, bool bKeepPath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM void find_files(std::string_view cfind, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM void find_system_files(std::string_view path, std::vector<std::string> *resfiles, std::vector<std::string> *resdirs, bool bKeepPath = false);
+	DLLFSYSTEM bool copy_file(std::string_view cfile, std::string_view cfNewPath);
+	DLLFSYSTEM bool copy_system_file(std::string_view cfile, std::string_view cfNewPath);
+	DLLFSYSTEM bool move_file(std::string_view cfile, std::string_view cfNewPath);
+	DLLFSYSTEM void set_absolute_root_path(std::string_view path, int32_t mountPriority = -1);
+	DLLFSYSTEM void add_secondary_absolute_read_only_root_path(const std::string &identifier, std::string_view path, int32_t mountPriority = -1);
 	DLLFSYSTEM const pragma::util::Path &get_absolute_primary_root_path();
 	DLLFSYSTEM const std::vector<pragma::util::Path> &get_absolute_root_paths();
-	DLLFSYSTEM void set_root_path(const std::string_view &path);
+	DLLFSYSTEM void set_root_path(std::string_view path);
 	DLLFSYSTEM std::string get_root_path();
 
-	DLLFSYSTEM bool find_local_path(const std::string_view &path, std::string &rpath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM bool find_absolute_path(const std::string_view &path, std::string &rpath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM std::vector<std::string> find_absolute_paths(const std::string_view &path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM bool find_relative_path(const std::string_view &path, std::string &rpath);
+	DLLFSYSTEM bool find_local_path(std::string_view path, std::string &rpath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM bool find_absolute_path(std::string_view path, std::string &rpath, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM std::vector<std::string> find_absolute_paths(std::string_view path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM bool find_relative_path(std::string_view path, std::string &rpath);
 	DLLFSYSTEM char get_directory_separator();
-	DLLFSYSTEM bool remove_system_file(const std::string_view &file);
-	DLLFSYSTEM bool remove_system_directory(const std::string_view &dir);
-	DLLFSYSTEM bool rename_system_file(const std::string_view &file, const std::string_view &fNewName);
-	DLLFSYSTEM std::string get_sub_path(const std::string_view &root, const std::string_view &path);
-	DLLFSYSTEM bool create_system_path(const std::string_view &root, const std::string_view &path);
-	DLLFSYSTEM bool create_system_directory(const std::string_view &dir);
+	DLLFSYSTEM bool remove_system_file(std::string_view file);
+	DLLFSYSTEM bool remove_system_directory(std::string_view dir);
+	DLLFSYSTEM bool rename_system_file(std::string_view file, std::string_view fNewName);
+	DLLFSYSTEM std::string get_sub_path(std::string_view root, std::string_view path);
+	DLLFSYSTEM bool create_system_path(std::string_view root, std::string_view path);
+	DLLFSYSTEM bool create_system_directory(std::string_view dir);
 
-	DLLFSYSTEM VFilePtr open_package_file(const std::string_view &packageName, const std::string_view &cpath, FileMode mode, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
-	DLLFSYSTEM PackageManager *get_package_manager(const std::string_view &name);
+	DLLFSYSTEM VFilePtr open_package_file(std::string_view packageName, std::string_view cpath, FileMode mode, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+	DLLFSYSTEM PackageManager *get_package_manager(std::string_view name);
 
-	DLLFSYSTEM bool compare_path(const std::string_view &a, const std::string_view &b);
+	DLLFSYSTEM bool compare_path(std::string_view a, std::string_view b);
 
 	template<typename TList>
 	std::optional<std::string> find_available_file(const std::string &fileName, const TList &exts)
@@ -259,7 +259,7 @@ export namespace pragma::filesystem {
 		unsigned long long GetSize() override;
 		template<class T>
 		void Write(T t);
-		int WriteString(const std::string_view &sv, bool withBinaryZeroByte = true);
+		int WriteString(std::string_view sv, bool withBinaryZeroByte = true);
 		bool ReOpen(const char *mode);
 	};
 #pragma warning(pop)
@@ -326,7 +326,7 @@ namespace pragma::filesystem {
 		static std::string GetFile(std::string &path);
 		static std::string GetCanonicalizedPath(std::string path);
 		static std::string GetSubPath(std::string path);
-		static std::optional<std::filesystem::file_time_type> GetLastWriteTime(const std::string_view &path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
+		static std::optional<std::filesystem::file_time_type> GetLastWriteTime(std::string_view path, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
 		static std::uint64_t GetFileSize(std::string name, SearchFlags fsearchmode = SearchFlags::All);
 		static bool Exists(std::string name, SearchFlags includeFlags = SearchFlags::All, SearchFlags excludeFlags = SearchFlags::None);
 		static bool IsFile(std::string name, SearchFlags fsearchmode = SearchFlags::All);
@@ -376,7 +376,7 @@ export namespace pragma::filesystem {
 	}
 
 	template<class T>
-	T open_file(const std::string_view &path, FileMode mode, std::string *optOutErr, SearchFlags includeFlags, SearchFlags excludeFlags)
+	T open_file(std::string_view path, FileMode mode, std::string *optOutErr, SearchFlags includeFlags, SearchFlags excludeFlags)
 	{
 		return FileManager::OpenFile<T>(path.data(), detail::to_string_mode(mode).c_str(), optOutErr, includeFlags, excludeFlags);
 	}
